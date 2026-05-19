@@ -1,18 +1,31 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
-import App from "./App.jsx";
-import "./index.css";
+/**
+ * main.jsx
+ * ---------
+ * Entry point for the Online Library React application.
+ *
+ * Responsibilities:
+ *   - Wraps the app in <BrowserRouter> to enable client-side routing
+ *   - Wraps the app in <Provider> to connect the Redux store globally
+ *   - Mounts the root <App /> component into the #root DOM element
+ */
 
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import store from "./redux/store";
+import "./index.css";
+import App from "./App.jsx";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <Provider store={store}>
-      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+// Mount the app — StrictMode helps catch potential issues during development
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    {/* BrowserRouter enables declarative, component-based routing */}
+    <BrowserRouter>
+      {/* Provider makes the Redux store available to all child components */}
+      <Provider store={store}>
         <App />
-      </BrowserRouter>
-    </Provider>
-  </React.StrictMode>
+      </Provider>
+    </BrowserRouter>
+  </StrictMode>
 );
